@@ -1,0 +1,4 @@
+From: Elena Santoro <elena.santoro@hospital-example.it>
+Subject: Report
+
+The report needs to move to next week, let's sync later.

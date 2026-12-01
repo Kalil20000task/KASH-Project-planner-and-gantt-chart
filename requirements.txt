@@ -1,0 +1,18 @@
+streamlit>=1.50
+plotly>=6.0
+pandas>=2.2
+SQLAlchemy>=2.0
+openpyxl>=3.1
+python-dotenv>=1.0
+openai>=1.50
+pypdf>=5.0
+python-docx>=1.1
+# Integrations API (Outlook add-in, Teams action, automatic watcher)
+fastapi>=0.110
+uvicorn>=0.29
+pyjwt[crypto]>=2.8
+# Outlook mailbox sync (Microsoft Graph)
+msal>=1.28
+requests>=2.31
+# Only needed when DATABASE_URL points to Supabase/Postgres:
+# psycopg[binary]>=3.2

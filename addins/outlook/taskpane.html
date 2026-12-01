@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store">
+  <title>Send to KASH</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <style>
+    :root { --blue:#0078d4; --bg:#fff; --fg:#201f1e; --muted:#605e5c; --line:#e1dfdd; --ok:#107c10; --err:#a4262c; }
+    * { box-sizing:border-box }
+    body { margin:0; padding:14px; font:14px "Segoe UI", system-ui, sans-serif; color:var(--fg); background:var(--bg) }
+    h1 { font-size:17px; margin:0 0 4px }
+    .muted { color:var(--muted); font-size:12px }
+    .box { border:1px solid var(--line); border-radius:6px; padding:10px; margin:10px 0 }
+    label { display:block; font-weight:600; margin:10px 0 4px }
+    .op { display:flex; gap:8px; align-items:flex-start; padding:6px 4px; border-radius:4px; cursor:pointer }
+    .op:hover { background:#f3f2f1 }
+    .op input { margin-top:3px }
+    button { width:100%; padding:10px; border:0; border-radius:4px; background:var(--blue); color:#fff; font-weight:600;
+             font-size:14px; cursor:pointer; margin-top:12px }
+    button:disabled { opacity:.5; cursor:default }
+    .link { background:none; color:var(--blue); width:auto; padding:0; margin:0; font-weight:400; font-size:12px }
+    input[type=text], input[type=password] { width:100%; padding:7px; border:1px solid var(--line); border-radius:4px }
+    #result.ok { color:var(--ok) } #result.err { color:var(--err) }
+    .att { font-size:12px; margin:2px 0 }
+    #form { display:none; border:1px solid var(--line); border-radius:6px; padding:10px; margin-top:10px; background:#faf9f8 }
+    #form label { font-weight:600; margin:9px 0 3px }
+    #form select, #form input[type=date], #form input[type=text], #form textarea {
+      width:100%; padding:6px; border:1px solid #c8c6c4; border-radius:4px; font:inherit; background:#fff }
+    #form textarea { min-height:54px; resize:vertical }
+    .row2 { display:flex; gap:8px } .row2 > div { flex:1 }
+    .seg { display:flex; gap:6px } .seg label { flex:1; font-weight:400 !important; border:1px solid #c8c6c4; border-radius:4px;
+      padding:6px; display:flex; gap:6px; align-items:center; cursor:pointer; background:#fff; margin:0 !important }
+    .people { max-height:150px; overflow:auto; border:1px solid #c8c6c4; border-radius:4px; padding:4px 6px; background:#fff }
+    .people .grp { font-size:11px; color:var(--muted); margin-top:4px; text-transform:uppercase }
+    .people label { font-weight:400 !important; margin:2px 0 !important; display:flex; gap:6px; align-items:center }
+    .btn2 { background:#fff; color:var(--blue); border:1px solid var(--blue); margin-top:0 }
+    .hint { font-size:12px; color:var(--muted); margin-top:4px }
+  </style>
+</head>
+<body>
+  <h1>Send to KASH</h1>
+  <div class="muted">Nothing changes in the plan until a reviewer approves it.</div>
+
+  <div class="box" id="mail">
+    <div><b id="subject">…</b></div>
+    <div class="muted" id="from"></div>
+    <div id="atts"></div>
+  </div>
+
+  <label>What should KASH do?</label>
+  <div id="ops"></div>
+
+  <div id="form">
+    <button class="btn2" id="fill" type="button">✨ Fill from email</button>
+    <div class="hint" id="fillinfo"></div>
+
+    <label for="f_task">Activity</label>
+    <select id="f_task"></select>
+
+    <div id="newbox">
+      <label for="f_project">Project</label>
+      <select id="f_project"></select>
+      <label><input type="checkbox" id="f_ms" style="width:auto"> Meeting / milestone</label>
+    </div>
+
+    <label for="f_title">Title</label>
+    <input type="text" id="f_title">
+
+    <div class="row2">
+      <div><label for="f_start">Start</label><input type="date" id="f_start"></div>
+      <div><label for="f_due">End</label><input type="date" id="f_due"></div>
+    </div>
+
+    <label>Planning status</label>
+    <div class="seg">
+      <label><input type="radio" name="f_state" value="planned" style="width:auto"> Planned (dashed)</label>
+      <label><input type="radio" name="f_state" value="fixed" style="width:auto"> Confirmed (solid)</label>
+    </div>
+
+    <label for="f_status">Progress</label>
+    <select id="f_status">
+      <option value="">(no change)</option><option value="not_started">Not started</option>
+      <option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="done">Done</option>
+    </select>
+
+    <label>People / companies</label>
+    <div class="people" id="f_people"></div>
+
+    <label for="f_notes">Note on the activity</label>
+    <textarea id="f_notes" placeholder="e.g. Technician on site Tuesday morning"></textarea>
+
+    <label for="f_sal">SAL note (progress meeting) - optional</label>
+    <textarea id="f_sal" placeholder="Problems / decisions agreed in the meeting"></textarea>
+    <div class="row2">
+      <div><label for="f_saldate">SAL date</label><input type="date" id="f_saldate"></div>
+      <div><label for="f_salco">Company</label><select id="f_salco"></select></div>
+    </div>
+  </div>
+
+  <button id="send" disabled>Send</button>
+  <p id="result"></p>
+
+  <details id="settings">
+    <summary class="muted">Connection settings</summary>
+    <label for="url">KASH API address</label>
+    <input id="url" type="text">
+    <label for="token">API token (shown when you start run_api.py)</label>
+    <input id="token" type="password" autocomplete="off">
+    <button class="link" id="save">Save settings</button>
+  </details>
+
+  <script src="taskpane.js?v=3"></script>
+</body>
+</html>

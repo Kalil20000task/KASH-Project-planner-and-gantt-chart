@@ -1,0 +1,6 @@
+From: Paolo De Luca <paolo.deluca@hospital-example.it>
+Subject: Go-live Lombardia moved earlier
+
+Hi team, after the review with the Region, "Go-live Lombardia labs" must happen on 07/12 instead of 09/12.
+Marco, please prioritise it. "Interface testing Toscana" will need to finish earlier as a consequence -
+please propose new dates.

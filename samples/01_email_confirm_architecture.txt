@@ -1,0 +1,11 @@
+From: Luca Bassi <luca.bassi@medlink-example.it>
+Subject: Confirmed - platform architecture design
+Date: 9 November 2026
+
+Hi Marco,
+
+following today's call, we confirm the activity "Platform architecture design" from 06/11 to 12/11.
+Our architect will be on site on Tuesday morning.
+
+Best regards,
+Luca Bassi - MedLink Systems S.r.l.

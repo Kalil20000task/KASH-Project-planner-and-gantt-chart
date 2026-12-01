@@ -1,0 +1,27 @@
+# never put secrets or local data into the image
+.env
+.env.*
+!.env.example
+certs/
+*.key
+*.pem
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+.vscode/
+.idea/
+data/*.db
+data/*.db-*
+data/archive/
+inbox_drop/
+storage/
+data/msal_cache.json
+# large / personal files not needed to run the app
+*.mp4
+*.pptx
+Note*_transcript.txt
+addins/teams/*.zip
+Dockerfile
+docker-compose.yml

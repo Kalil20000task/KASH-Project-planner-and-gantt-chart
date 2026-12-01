@@ -1,0 +1,53 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.16",
+  "version": "1.0.0",
+  "id": "{{MS_BOT_APP_ID}}",
+  "developer": {
+    "name": "KASH Hackathon Team",
+    "websiteUrl": "https://localhost:3000",
+    "privacyUrl": "https://localhost:3000",
+    "termsOfUseUrl": "https://localhost:3000"
+  },
+  "name": { "short": "KASH Planner", "full": "KASH AI project planner" },
+  "description": {
+    "short": "Send Teams messages to the KASH project planner.",
+    "full": "Adds a 'Send to KASH' action to the message menu. The message is analysed and turned into a change proposal that a project manager reviews before the plan is updated."
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "accentColor": "#00B0F0",
+  "bots": [
+    { "botId": "{{MS_BOT_APP_ID}}", "scopes": ["personal", "team", "groupChat"], "isNotificationOnly": false }
+  ],
+  "composeExtensions": [
+    {
+      "botId": "{{MS_BOT_APP_ID}}",
+      "commands": [
+        {
+          "id": "sendToKash",
+          "type": "action",
+          "context": ["message"],
+          "title": "Send to KASH",
+          "description": "Send this message to the KASH project planner",
+          "fetchTask": false,
+          "parameters": [
+            {
+              "name": "operation",
+              "title": "What should KASH do?",
+              "description": "Processing operation",
+              "inputType": "choiceset",
+              "value": "analyze",
+              "choices": [
+                { "title": "Analyse for the plan (create proposal)", "value": "analyze" },
+                { "title": "Add as SAL / meeting notes", "value": "sal" },
+                { "title": "Archive only", "value": "archive" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": []
+}

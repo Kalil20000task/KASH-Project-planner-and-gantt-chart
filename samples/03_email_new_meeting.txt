@@ -1,0 +1,5 @@
+From: Davide Greco <davide.greco@hospital-example.it>
+Subject: New technical meeting - Puglia devices
+
+We agreed with MedLink Systems on an online technical meeting about the device integration in Puglia
+on 19/11. Davide Greco and Elena Santoro will attend.

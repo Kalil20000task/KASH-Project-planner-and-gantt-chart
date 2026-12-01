@@ -1,0 +1,6 @@
+SAL - Unified Lab Information System - 11/11/2026
+Attendees: Paolo De Luca, Silvia Marini, DataCare Italia S.p.A.
+
+1. "Current lab workflow analysis": completed; final document delivered by Silvia.
+2. "LIS server provisioning": DataCare reports a delay in the hardware delivery; the activity is blocked until 18/11.
+Decision: next SAL scheduled for 25/11.

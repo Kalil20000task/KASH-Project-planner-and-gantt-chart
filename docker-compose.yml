@@ -1,0 +1,42 @@
+# Run:   docker compose up --build        (first time: copy .env.example to .env)
+# App:   http://localhost:8501            API / Outlook add-in: https://localhost:3000 (http if no certificate)
+services:
+  app:
+    build: .
+    image: kash:latest
+    ports:
+      - "127.0.0.1:8501:8501"          # only reachable from this computer
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////app/storage/kash.db
+      MSAL_CACHE_FILE: /app/storage/msal_cache.json   # Outlook sign-in survives restarts
+    volumes:
+      - kash-db:/app/storage           # database survives restarts / rebuilds
+      - kash-archive:/app/data/archive # received attachments and transcripts
+      - ./.env:/app/.env               # same token / OpenAI key as when running without Docker
+    restart: unless-stopped
+
+  api:
+    image: kash:latest
+    depends_on: [app]
+    command: ["python", "run_api.py"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////app/storage/kash.db
+      MSAL_CACHE_FILE: /app/storage/msal_cache.json   # Outlook sign-in survives restarts
+      API_HOST: 0.0.0.0
+      APP_URL: http://localhost:8501
+      WATCH_FOLDER: /app/inbox_drop
+    volumes:
+      - kash-db:/app/storage
+      - kash-archive:/app/data/archive
+      - ./.env:/app/.env
+      - ./inbox_drop:/app/inbox_drop   # automatic mode: drop .eml / voice files here
+      - ./certs:/home/kash/.office-addin-dev-certs:ro   # optional HTTPS certificate for Outlook
+    restart: unless-stopped
+
+volumes:
+  kash-db:
+  kash-archive:

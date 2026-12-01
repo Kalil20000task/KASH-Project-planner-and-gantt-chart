@@ -1,0 +1,35 @@
+# secrets and local configuration
+.env
+.env.*
+!.env.example
+certs/
+*.key
+*.pem
+data/msal_cache.json
+
+# local data (database, received emails, attachments)
+data/*.db
+data/*.db-*
+data/archive/
+inbox_drop/*
+!inbox_drop/.keep
+storage/
+
+# real project workbooks must never be committed - only the generated demo files
+*.xlsx
+!data/demo_baseline_02.11.xlsx
+!samples/demo_update_10.11.xlsx
+
+# python / tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+
+# large / generated files
+*.mp4
+*.pptx
+addins/teams/kash-teams.zip
